@@ -1,0 +1,62 @@
+name: SSOT
+
+# The facts come from the raschpetzer-database repo, a git submodule at vendor/raschpetzer-database
+# pinned to a commit of its main (see app/src/lib/ssot). This gate checks that the submodule is
+# exactly at that commit and unedited, runs the database's own validator there, runs the fact
+# helpers' and articles' tests (importing an article resolves its facts, so a renamed or removed
+# fact fails here), and builds the site.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ssot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: The database submodule is checked out, clean and at the pinned commit
+        run: |
+          status=$(git submodule status vendor/raschpetzer-database)
+          echo "$status"
+          case "$status" in
+            [-+U]*) echo "::error::vendor/raschpetzer-database is not checked out at the commit this repo pins (git submodule status: '${status:0:1}'). Run 'git submodule update --init'."; exit 1;;
+          esac
+          if [ -n "$(git -C vendor/raschpetzer-database status --porcelain)" ]; then
+            git -C vendor/raschpetzer-database status --short
+            echo "::error::vendor/raschpetzer-database has local changes. Facts are changed in the database repo, never in the submodule."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The database's own validator at the pinned commit
+        # The validator needs the database's own devDependency (ajv); its node_modules/ is
+        # gitignored there, so installing it does not dirty the submodule.
+        run: |
+          npm install --no-save --no-package-lock --prefix vendor/raschpetzer-database
+          node vendor/raschpetzer-database/scripts/validate.mjs
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Install the app
+        working-directory: app
+        run: bun install --frozen-lockfile
+
+      - name: Fact helper and article tests (node)
+        working-directory: app
+        run: bunx vitest run --project server
+
+      - name: Build the site (every fact path must resolve at the pinned commit)
+        # The build is not byte-reproducible (SvelteKit stamps a build version into the chunks),
+        # so docs/ is not compared byte for byte; rebuild and commit docs/ with every change.
+        working-directory: app
+        run: bun run build
+        env:
+          BASE_PATH: /raschpetzer-demo

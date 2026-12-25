@@ -14,6 +14,12 @@
  */
 import { base } from '$app/paths'
 import type { Article, Citation, GalleryItemRef, Inline, TextRun } from './types'
+import { fact, factRange } from '$lib/ssot'
+
+// Strata numbers, from the shared fact repo (src/lib/ssot) at its pinned commit.
+const li2Range = factRange('geology.li2.thicknessRangeM')
+const dipPct = fact<number>('geology.raschpetzer-geology.strataDipPct')
+const flowM3 = fact<number>('site.site.avgFlowM3PerDay')
 
 // Local copies of mock.ts's tiny inline-run authoring helpers — kept separate (not
 // imported from ./mock, nor from ./raschpetzer) so this module has no circular
@@ -202,14 +208,20 @@ export const geologyArticle: Article = {
 	},
 	infobox: [
 		{ label: 'Structure', value: 'Pëtschend horst, bounded N & S by E–W faults' },
-		{ label: 'Strata dip', value: '≈ 2% toward the southeast' },
+		{
+			label: 'Strata dip',
+			value: `≈ ${dipPct}% toward the ${fact('geology.raschpetzer-geology.dipDirection')}`,
+		},
 		{
 			label: 'Aquifer',
-			value: 'Luxembourg sandstone (Lias): 30–80 m on the Walferdange plateaux; about 20 m at the qanat',
+			value: `Luxembourg sandstone (Lias): ${li2Range} m on the Walferdange plateaux; about 20 m at the qanat`,
 		},
 		{ label: 'Groundwater accumulates at', value: 'sandstone / marl interface' },
 		{ label: 'Groundwater flow direction', value: 'east, down-dip, to the mother shaft' },
-		{ label: 'Current average flow', value: '≈ 180 m³/day (formerly ≈ 250 m³/day, est.)' },
+		{
+			label: 'Current average flow',
+			value: `≈ ${flowM3} m³/day (formerly ≈ 250 m³/day, est.)`,
+		},
 		{ label: 'Water hardness', value: '23.4 °fH' },
 		{ label: 'Conductivity', value: '478 µS/cm' },
 		{ label: 'pH', value: '7.8' },
@@ -239,7 +251,7 @@ export const geologyArticle: Article = {
 			type: 'paragraph',
 			runs: p(
 				cite(
-					'The beds under the plateau dip at roughly 2% toward the southeast',
+					`The beds under the plateau dip at roughly ${dipPct}% toward the ${fact('geology.raschpetzer-geology.dipDirection')}`,
 					'c-geology-structure',
 				),
 				cite(
@@ -252,7 +264,7 @@ export const geologyArticle: Article = {
 					'c-geology-aquifer',
 				),
 				t(
-					' — it is this permeable layer, sitting directly on the aquitard below it, that the qanat was built to intercept. Around Walferdange the sandstone is 30–80 m thick, but ',
+					` — it is this permeable layer, sitting directly on the aquitard below it, that the qanat was built to intercept. Around Walferdange the sandstone is ${li2Range} m thick, but `,
 				),
 				cite(
 					'at the Pëtschend plateau it reaches only to a depth of about 20 m',
@@ -268,22 +280,30 @@ export const geologyArticle: Article = {
 			type: 'table',
 			headers: ['Layer', 'Role', 'Thickness'],
 			rows: [
-				['Weathered rock / soft ground (cover)', 'Cover', '2–10 m'],
+				[
+					'Weathered rock / soft ground (cover)',
+					'Cover',
+					`${factRange('geology.cover.thicknessRangeM')} m`,
+				],
 				[
 					'Luxembourg sandstone (Lias, li2)',
 					'Aquifer (permeable)',
-					'30–80 m on the Walferdange plateaux; about 20 m at the qanat (Pëtschend)',
+					`${li2Range} m on the Walferdange plateaux; about 20 m at the qanat (Pëtschend)`,
 				],
 				[
 					'Sandy marl, marl & limestone beds (Lias, li1)',
 					'Aquitard',
-					'≈ 50 m (with li2, at the horst crest)',
+					`≈ ${fact('geology.li1.liassicPackageM')} m (with li2, at the horst crest)`,
 				],
-				['Mudstone & grey conglomeratic sandstone (Keuper, ko)', 'Impermeable', '≈ 5 m'],
+				[
+					'Mudstone & grey conglomeratic sandstone (Keuper, ko)',
+					'Impermeable',
+					`≈ ${fact('geology.ko.thicknessM')} m`,
+				],
 				[
 					'Dolomitic marl & fine dolomite beds (Keuper, km3)',
 					'Impermeable',
-					'≥ 44 m (base below section)',
+					`≥ ${fact('geology.km3.thicknessMinM')} m (base below section)`,
 				],
 			],
 		},
@@ -355,7 +375,7 @@ export const geologyArticle: Article = {
 					'c-geology-catchment',
 				),
 				t(
-					', of which the qanat’s own ≈ 180 m³/day is the second-largest single source after the much larger Heisdorf spring further down the valley.',
+					`, of which the qanat’s own ≈ ${flowM3} m³/day is the second-largest single source after the much larger Heisdorf spring further down the valley.`,
 				),
 			),
 		},

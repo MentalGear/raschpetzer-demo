@@ -1,6 +1,11 @@
 import adapter from '@sveltejs/adapter-static'
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import { kitAlias } from './kit.config.ts'
+import { fileURLToPath } from 'node:url'
+
+// The shared fact repo, a git submodule at the repo root (one level up from this app): see
+// src/lib/ssot. `$ssot/data/*.json` is read at build time.
+const ssotDir = fileURLToPath(new URL('../vendor/raschpetzer-database', import.meta.url))
 
 const config = {
 	preprocess: vitePreprocess(),
@@ -13,7 +18,7 @@ const config = {
 		},
 		// Kit packages consumed as source (no build step), aliased ABSOLUTELY from the
 		// workspace root via kit.config so they resolve from this sub-CWD app.
-		alias: kitAlias,
+		alias: { ...kitAlias, $ssot: ssotDir },
 		adapter: adapter({
 			// GitHub Pages is configured to deploy from `main`'s /docs — build straight
 			// there (repo root, one level up from this ejected app) instead of the
