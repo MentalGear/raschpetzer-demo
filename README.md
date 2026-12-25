@@ -7,6 +7,23 @@
 - `Raschpëtzer Brochure_en.pdf` — the printed brochure.
 - `scripts/generate-responsive-images.js` — the script that builds `responsive/` from `originals/`.
 
+## Facts (shared fact repo)
+
+The numbers in the articles come from [`raschpetzer-database`](https://github.com/MentalGear/raschpetzer-database),
+a git submodule at `vendor/raschpetzer-database`, pinned to a commit of its `main`.
+
+```
+git submodule update --init      # after cloning
+```
+
+- `app/src/lib/ssot` reads its `data/*.json` at build time: `fact('shafts.P5.depthM')`,
+  `factRange(...)`, `records('shafts.shafts')` and `citeSSOT(path)` (a citation from the fact's
+  provenance). An unknown path fails the build and the tests.
+- Facts are changed in the database repo, never here. Moving the pin is a deliberate PR:
+  `git -C vendor/raschpetzer-database checkout <commit>`, rebuild `docs/`, commit both.
+- CI (`.github/workflows/ssot.yml`) checks that the submodule is clean and at the pinned commit,
+  runs the database's validator there, the helper and article tests, and the build.
+
 ## Responsive images
 
 For each file in `originals/`, `responsive/` contains:
