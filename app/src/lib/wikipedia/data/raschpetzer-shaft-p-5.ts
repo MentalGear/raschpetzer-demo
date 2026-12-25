@@ -69,6 +69,14 @@ const c = {
 		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
 		url: `${BROCHURE_PDF}#page=20`,
 	},
+	romanRepair: {
+		id: 'c-shaft-pminus5-roman-repair',
+		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 32 — the visitor gallery at P-5: Roman-times erosion of the gallery floor and a presumed attempted Roman repair)',
+		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
+		year: 2018,
+		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
+		url: `${BROCHURE_PDF}#page=32`,
+	},
 	dating: {
 		id: 'c-shaft-pminus5-dating',
 		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 12, fig. 3-1 — western continuation campaign, 1992–2000)',
@@ -178,6 +186,10 @@ export const shaftPMinus5Article: Article = {
 				t(
 					'. It does not stop the water loss. To investigate it, the damaged zone was bypassed with a plastic pipe and dyes were used to trace where the water goes; the test was inconclusive.',
 				),
+				cite(
+					' Separately from the modern concrete, the brochure describes a presumed attempted Roman repair at the breach, which the rubble clearance left visible to visitors.',
+					'c-shaft-pminus5-roman-repair',
+				),
 			),
 		},
 		{ id: 'h-excavation', type: 'heading', level: 2, text: 'Excavation' },
@@ -195,7 +207,7 @@ export const shaftPMinus5Article: Article = {
 			),
 		},
 	],
-	citations: [c.fill, c.accident, c.repair, c.dating],
+	citations: [c.fill, c.accident, c.repair, c.romanRepair, c.dating],
 	revisions: [
 		{
 			id: 'r1',
