@@ -189,7 +189,7 @@ const moreExcavationItems: GalleryItemRef[] = [
 		id: 'more-p5-profile',
 		alt: 'View down a shaft, with ring-shaped narrowings in its wall',
 		caption:
-			'Looking down a shaft. At shaft P5 the record notes regularly spaced torus-shaped narrowings, where the diameter is reduced locally from 1.2 m to 0.85 m; between them the shaft keeps its full width.',
+			'Looking down a shaft. At shaft P5 the record notes regularly spaced torus-shaped narrowings, where the diameter is reduced locally from 1.2 m to 0.85 m. They are not a taper: between the rings the shaft is about 1.2 m wide, and wider still where it crosses two marl layers.',
 		credit: 'Faber, Waringo & Werner, 2018',
 		tone: 1,
 		ratio: 800 / 533,

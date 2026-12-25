@@ -258,7 +258,9 @@ export const geologyArticle: Article = {
 					'at the Pëtschend plateau it reaches only to a depth of about 20 m',
 					'c-geology-sandstone-depth',
 				),
-				t('; the gallery runs in the marl, marly sandstone and limestone beds below it.'),
+				t(
+					'; the gallery runs deeper, in the marly sandstone, limestone and marl beds below it.',
+				),
 			),
 		},
 		{

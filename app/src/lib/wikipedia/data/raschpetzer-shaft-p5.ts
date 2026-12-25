@@ -129,7 +129,7 @@ export const shaftP5Article: Article = {
 				b('torus bulges'),
 				t(': '),
 				cite(
-					'regularly spaced, ring-shaped narrowings where the diameter is reduced locally from 1.2 metres to 0.85 metres. They are not a taper: between the rings the shaft keeps its full width. The brochure suggests they perhaps supported platforms with ladders',
+					'regularly spaced, ring-shaped narrowings where the diameter is reduced locally from 1.2 metres to 0.85 metres. They are not a taper: between the rings the shaft is about 1.2 m wide, and wider still where it crosses two marl layers. The brochure suggests they perhaps supported platforms with ladders',
 					'c-shaft-p5-diameter',
 				),
 				cite(
