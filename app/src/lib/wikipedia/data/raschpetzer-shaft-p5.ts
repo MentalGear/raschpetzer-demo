@@ -11,8 +11,8 @@
  * Note on P5 vs. P-5: these are two distinct shafts (`data/shafts.json` `id: "P5"` and
  * `id: "P-5"` are separate records) — P5 is the deepest shaft, at the eastern edge of the
  * Pëtschend plateau; P-5 lies west of it and is where the "geological accident" happened.
- * `raschpetzer-shafts.ts`'s P5 section already draws this distinction ("West of here, at the
- * neighbouring shaft P-5, excavators recorded a 'geological accident'") — this article keeps
+ * `raschpetzer-shafts.ts`'s P5 section already draws this distinction ("Far to the west, at
+ * shaft P-5 (a different shaft), excavators recorded a 'geological accident'") — this article keeps
  * it, rather than conflating the two shafts' facts.
  */
 import { base } from '$app/paths'
@@ -67,11 +67,11 @@ const c = {
 	},
 	accident: {
 		id: 'c-shaft-p5-accident',
-		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 20–21, 23 — the "geological accident" at neighbouring shaft P-5)',
+		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 12, 20–21 — the "geological accident" at shaft P-5 and the modern concrete protection)',
 		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
 		year: 2018,
 		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
-		url: `${BROCHURE_PDF}#page=20`,
+		url: `${BROCHURE_PDF}#page=12`,
 	},
 } satisfies Record<string, Citation>
 
@@ -83,7 +83,7 @@ export const shaftP5Article: Article = {
 	locale: 'en',
 	title: 'Shaft P5',
 	summary:
-		"P5 is the deepest of the Raschpëtzer qanat's 18 known and postulated shafts, at 36 metres, sunk at the eastern edge of the Pëtschend plateau. Its shaft wall steps inward at a series of torus bulges, from 1.2 m to 0.85 m in diameter, and reaching its base on 3 October 1986 marked the rediscovery of the qanat gallery itself.",
+		"P5 is the deepest of the Raschpëtzer qanat's 18 known and postulated shafts, at 36 metres, sunk at the eastern edge of the Pëtschend plateau. It is 1.2 m across, with regularly spaced torus-shaped narrowings where the diameter drops locally to 0.85 m, and reaching its base on 3 October 1986 marked the rediscovery of the qanat gallery itself.",
 	categories: ['archaeology'],
 	blocks: [
 		{
@@ -124,12 +124,12 @@ export const shaftP5Article: Article = {
 			type: 'paragraph',
 			runs: p(
 				t(
-					"Unlike a shaft of constant diameter, P5's wall steps inward in a series of rings as it descends — what the excavation record calls ",
+					'P5 is a circular shaft 1.2 metres across, cut in solid sandstone below its first 1.5 metres. Along its height the excavation record notes ',
 				),
 				b('torus bulges'),
-				t('. '),
+				t(': '),
 				cite(
-					'The diameter narrows from 1.2 metres at the top to 0.85 metres by the base',
+					'regularly spaced, ring-shaped narrowings where the diameter is reduced locally from 1.2 metres to 0.85 metres. They are not a taper: between the rings the shaft is about 1.2 m wide, and wider still where it crosses two marl layers. The brochure suggests they perhaps supported platforms with ladders',
 					'c-shaft-p5-diameter',
 				),
 				cite(
@@ -178,10 +178,13 @@ export const shaftP5Article: Article = {
 					'the channel floor was breached and water was lost into limestone fissures beneath it',
 					'c-shaft-p5-accident',
 				),
-				t(', forcing '),
-				cite('that stretch of channel to be rebuilt in concrete', 'c-shaft-p5-accident'),
+				t('. It is unclear when the breach happened, possibly already in Roman times. '),
+				cite(
+					'The area is now protected by a modern concrete structure, and P-5 itself was reconstructed as a shaft of concrete elements',
+					'c-shaft-p5-accident',
+				),
 				t(
-					" rather than repaired in the original dry-masonry technique. P5 and P-5 are distinct shafts in the site record — P5 is the 36-metre shaft described above; P-5 is its western neighbour, where the accident occurred — but the two are close enough along the route, and similar enough in name, that the accident is often discussed alongside P5's own history. See ",
+					"; the concrete is modern site protection, not a Roman repair. P5 and P-5 are distinct shafts in the site record — P5 is the 36-metre shaft described above; P-5 lies far to the west, on the western leg of the route, where the accident occurred — but the two are similar enough in name that the accident is often discussed alongside P5's own history. See ",
 				),
 				link('Shafts of the Raschpëtzer', 'raschpetzer-shafts'),
 				t(' for the rest of the shaft line, including P-5’s own entry.'),

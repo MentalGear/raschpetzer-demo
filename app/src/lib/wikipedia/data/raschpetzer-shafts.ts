@@ -67,7 +67,7 @@ const c = {
 	},
 	geologicalAccident: {
 		id: 'c-shafts-p23',
-		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 20–21, 23 — the "geological accident" at shaft P-5)',
+		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 12, 20–21, 23 — the "geological accident" at shaft P-5; modern concrete protection)',
 		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
 		year: 2018,
 		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
@@ -187,9 +187,9 @@ const moreExcavationItems: GalleryItemRef[] = [
 	},
 	{
 		id: 'more-p5-profile',
-		alt: 'View down a shaft showing its walls narrowing in a series of stepped rings as the shaft descends',
+		alt: 'View down a shaft, with ring-shaped narrowings in its wall',
 		caption:
-			'Looking down a shaft: the walls narrow in a series of stepped rings with depth — the torus-bulge profile recorded at shaft P5, where the diameter steps down from 1.2 m to 0.85 m.',
+			'Looking down a shaft. At shaft P5 the record notes regularly spaced torus-shaped narrowings, where the diameter is reduced locally from 1.2 m to 0.85 m. They are not a taper: between the rings the shaft is about 1.2 m wide, and wider still where it crosses two marl layers.',
 		credit: 'Faber, Waringo & Werner, 2018',
 		tone: 1,
 		ratio: 800 / 533,
@@ -324,7 +324,7 @@ export const shafts: Article = {
 				t(', at the eastern edge of the Pëtschend plateau, is '),
 				cite('the deepest shaft on the route at 36 metres', 'c-shafts-p9'),
 				cite(
-					' — its diameter narrows from 1.2 m to 0.85 m at a series of torus bulges as it descends, and the gallery passes tangentially to the shaft rather than crossing it',
+					' — 1.2 m across, with regularly spaced torus-shaped narrowings where the diameter drops locally to 0.85 m, and the gallery passes tangentially to the shaft rather than crossing it',
 					'c-shafts-p18',
 				),
 				t('. Cleared to roughly 10 m in 1913, its base was not reached until '),
@@ -332,9 +332,9 @@ export const shafts: Article = {
 					'3 October 1986, the day the qanat gallery itself was rediscovered',
 					'c-shafts-p11',
 				),
-				t('. West of here, at the neighbouring shaft P-5, excavators recorded a '),
+				t('. Far to the west, at shaft P-5 (a different shaft), excavators recorded a '),
 				cite(
-					"'geological accident': the channel floor was breached and water was lost into limestone fissures, forcing that stretch of channel to be rebuilt in concrete",
+					"'geological accident': the channel floor was breached and the water is lost into limestone fissures. When it happened is unclear, possibly in Roman times; the concrete there today is modern protection, not a Roman repair",
 					'c-shafts-p23',
 				),
 				t('.'),

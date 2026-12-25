@@ -67,6 +67,14 @@ const c = {
 		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
 		url: `${BROCHURE_PDF}#page=6`,
 	},
+	sandstoneDepth: {
+		id: 'c-geology-sandstone-depth',
+		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 14, fig. 4-2 — Luxembourg sandstone to about 20 m below the plateau)',
+		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
+		year: 2018,
+		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
+		url: `${BROCHURE_PDF}#page=14`,
+	},
 	flow: {
 		id: 'c-geology-flow',
 		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 4; p. 29 — average discharge)',
@@ -195,7 +203,10 @@ export const geologyArticle: Article = {
 	infobox: [
 		{ label: 'Structure', value: 'Pëtschend horst, bounded N & S by E–W faults' },
 		{ label: 'Strata dip', value: '≈ 2% toward the southeast' },
-		{ label: 'Aquifer', value: 'Luxembourg sandstone (Lias), 30–80 m thick' },
+		{
+			label: 'Aquifer',
+			value: 'Luxembourg sandstone (Lias): 30–80 m on the Walferdange plateaux; about 20 m at the qanat',
+		},
 		{ label: 'Groundwater accumulates at', value: 'sandstone / marl interface' },
 		{ label: 'Groundwater flow direction', value: 'east, down-dip, to the mother shaft' },
 		{ label: 'Current average flow', value: '≈ 180 m³/day (formerly ≈ 250 m³/day, est.)' },
@@ -241,7 +252,14 @@ export const geologyArticle: Article = {
 					'c-geology-aquifer',
 				),
 				t(
-					' — it is this permeable layer, sitting directly on the aquitard below it, that the qanat was built to intercept.',
+					' — it is this permeable layer, sitting directly on the aquitard below it, that the qanat was built to intercept. Around Walferdange the sandstone is 30–80 m thick, but ',
+				),
+				cite(
+					'at the Pëtschend plateau it reaches only to a depth of about 20 m',
+					'c-geology-sandstone-depth',
+				),
+				t(
+					'; the gallery runs deeper, in the marly sandstone, limestone and marl beds below it.',
 				),
 			),
 		},
@@ -251,7 +269,11 @@ export const geologyArticle: Article = {
 			headers: ['Layer', 'Role', 'Thickness'],
 			rows: [
 				['Weathered rock / soft ground (cover)', 'Cover', '2–10 m'],
-				['Luxembourg sandstone (Lias, li2)', 'Aquifer (permeable)', '30–80 m'],
+				[
+					'Luxembourg sandstone (Lias, li2)',
+					'Aquifer (permeable)',
+					'30–80 m on the Walferdange plateaux; about 20 m at the qanat (Pëtschend)',
+				],
 				[
 					'Sandy marl, marl & limestone beds (Lias, li1)',
 					'Aquitard',
@@ -355,6 +377,7 @@ export const geologyArticle: Article = {
 		c.structure,
 		c.strata,
 		c.aquifer,
+		c.sandstoneDepth,
 		c.flow,
 		c.historicalFlow,
 		c.deviation,
