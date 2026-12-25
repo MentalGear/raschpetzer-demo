@@ -4,6 +4,7 @@ import { playwright } from '@vitest/browser-playwright'
 import { SvelteKitPWA } from '@vite-pwa/sveltekit'
 import { sveltekit } from '@sveltejs/kit/vite'
 import { kitFsAllow } from './kit.config.ts'
+import { fileURLToPath } from 'node:url'
 
 // Base-correct PWA (GitHub Pages project subpath); '' in dev/tests.
 const base = process.env.BASE_PATH ?? ''
@@ -29,7 +30,11 @@ export default defineConfig({
 		fs: {
 			// Kit packages are consumed as source via aliases; allow serving/scanning
 			// them from the workspace root (absolute → correct from this sub-CWD).
-			allow: kitFsAllow,
+			// …plus the fact-repo submodule at the repo root (src/lib/ssot reads it).
+			allow: [
+				...kitFsAllow,
+				fileURLToPath(new URL('../vendor/raschpetzer-database', import.meta.url)),
+			],
 		},
 	},
 	plugins: [
