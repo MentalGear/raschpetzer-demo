@@ -19,6 +19,11 @@
  */
 import { base } from '$app/paths'
 import type { Article, Citation, Inline, TextRun } from './types'
+import { factRange } from '$lib/ssot'
+
+// The Luxembourg sandstone's range on the Walferdange plateaux, from the shared fact repo.
+const li2Range = factRange('geology.li2.thicknessRangeM')
+const li2Elev = factRange('geology.li2.elevationRangeMasl')
 
 // Local copies of mock.ts's tiny inline-run authoring helpers — kept separate (not
 // imported from ./mock, ./raschpetzer, or ./raschpetzer-geology) so this module has no
@@ -145,7 +150,7 @@ export const aquiferArticle: Article = {
 		{ label: 'Formation', value: 'Luxembourg Sandstone (Grès de Luxembourg)' },
 		{ label: 'Age', value: 'Early Jurassic, Hettangian–Sinemurian (≈ 201–191 Ma)' },
 		{ label: 'Regional thickness', value: 'up to 100 m' },
-		{ label: 'Thickness, Walferdange plateaux (unit "li2")', value: '30–80 m' },
+		{ label: 'Thickness, Walferdange plateaux (unit "li2")', value: `${li2Range} m` },
 		{ label: 'At the qanat (Pëtschend)', value: 'to about 20 m below the plateau surface' },
 		{ label: 'Aquifer type', value: 'Unconfined (water-table), floored by an aquitard' },
 		{ label: 'Permeability', value: 'Dual: primary (pore) + secondary (fracture)' },
@@ -194,7 +199,7 @@ export const aquiferArticle: Article = {
 					' — a weak, porous fabric that turns out to matter as much for its plumbing as for its age. ',
 				),
 				cite(
-					'Around Walferdange the formation (mapped locally as unit "li2") caps the high plateaux above the Alzette valley with a thickness of 30–80 metres, at an elevation of roughly 350–400 metres above sea level',
+					`Around Walferdange the formation (mapped locally as unit "li2") caps the high plateaux above the Alzette valley with a thickness of ${li2Range} metres, at an elevation of roughly ${li2Elev} metres above sea level`,
 					'c-aquifer-brochure-aquifer',
 				),
 				t('. That range describes the formation in the area, not the qanat site: '),

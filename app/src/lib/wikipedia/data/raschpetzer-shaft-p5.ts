@@ -17,6 +17,12 @@
  */
 import { base } from '$app/paths'
 import type { Article, Citation, Inline, TextRun } from './types'
+import { citeSSOT, fact, num } from '$lib/ssot'
+
+// P5's numbers, from the shared fact repo (src/lib/ssot) at its pinned commit.
+const depthM = fact<number>('shafts.P5.depthM')
+const [narrowM, diamM] = fact<[number, number]>('shafts.P5.diameterM')
+const coverM = fact<number>('geology.cover.thicknessAtShaftM.P5')
 
 // Local copies of raschpetzer.ts's/raschpetzer-shafts.ts's tiny inline-run authoring helpers
 // — kept separate (not imported from either) so this module has no circular dependency on
@@ -41,22 +47,9 @@ const asset = (path: string): string => `${base}${path}`
 // opened new tab (same pattern as raschpetzer.ts's/raschpetzer-shafts.ts's `c`).
 const BROCHURE_PDF = asset('/sources/raschpetzer-brochure-2018-en.pdf')
 const c = {
-	depth: {
-		id: 'c-shaft-p5-depth',
-		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 9, fig. 6-7 — shaft P5 depth)',
-		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
-		year: 2018,
-		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
-		url: `${BROCHURE_PDF}#page=9`,
-	},
-	diameter: {
-		id: 'c-shaft-p5-diameter',
-		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 18, 32 — shaft P5 diameter and torus bulges)',
-		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
-		year: 2018,
-		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
-		url: `${BROCHURE_PDF}#page=18`,
-	},
+	// Depth and diameter: citations built from the facts' provenance in the database.
+	depth: citeSSOT('shafts.P5.depthM', 'shaft P5 depth'),
+	diameter: citeSSOT('shafts.P5.diameterM', 'shaft P5 diameter and torus bulges'),
 	cleared: {
 		id: 'c-shaft-p5-cleared',
 		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 9, 11–12 — P5 cleared to base, 3 Oct 1986)',
@@ -82,8 +75,7 @@ export const shaftP5Article: Article = {
 	slug: 'shaft-p5',
 	locale: 'en',
 	title: 'Shaft P5',
-	summary:
-		"P5 is the deepest of the Raschpëtzer qanat's 18 known and postulated shafts, at 36 metres, sunk at the eastern edge of the Pëtschend plateau. It is 1.2 m across, with regularly spaced torus-shaped narrowings where the diameter drops locally to 0.85 m, and reaching its base on 3 October 1986 marked the rediscovery of the qanat gallery itself.",
+	summary: `P5 is the deepest of the Raschpëtzer qanat's 18 known and postulated shafts, at ${depthM} metres, sunk at the eastern edge of the Pëtschend plateau. It is ${num(diamM, 1)} m across, with regularly spaced torus-shaped narrowings where the diameter drops locally to ${num(narrowM, 2)} m, and reaching its base on 3 October 1986 marked the rediscovery of the qanat gallery itself.`,
 	categories: ['archaeology'],
 	blocks: [
 		{
@@ -96,7 +88,7 @@ export const shaftP5Article: Article = {
 				t(
 					', a Gallo-Roman qanat near Walferdange, Luxembourg. Sunk at the eastern edge of the Pëtschend plateau, it is ',
 				),
-				cite("the deepest of the qanat's shafts at 36 metres", 'c-shaft-p5-depth'),
+				cite(`the deepest of the qanat's shafts at ${depthM} metres`, c.depth.id),
 				t(
 					', and reaching its floor in 1986 was also the moment excavators rediscovered the qanat gallery itself. It is one of eighteen shaft records catalogued along the route — see ',
 				),
@@ -114,7 +106,7 @@ export const shaftP5Article: Article = {
 				t(
 					', the highest and easternmost stretch of the main shaft line before the ground drops toward the Haedchen depression. It is ',
 				),
-				cite('quoted at 36 metres deep', 'c-shaft-p5-depth'),
+				cite(`quoted at ${depthM} metres deep`, c.depth.id),
 				t('.'),
 			),
 		},
@@ -124,17 +116,17 @@ export const shaftP5Article: Article = {
 			type: 'paragraph',
 			runs: p(
 				t(
-					'P5 is a circular shaft 1.2 metres across, cut in solid sandstone below its first 1.5 metres. Along its height the excavation record notes ',
+					`P5 is a circular shaft ${num(diamM, 1)} metres across, cut in solid sandstone below its first ${coverM} metres. Along its height the excavation record notes `,
 				),
 				b('torus bulges'),
 				t(': '),
 				cite(
-					'regularly spaced, ring-shaped narrowings where the diameter is reduced locally from 1.2 metres to 0.85 metres. They are not a taper: between the rings the shaft keeps its full width. The brochure suggests they perhaps supported platforms with ladders',
-					'c-shaft-p5-diameter',
+					`regularly spaced, ring-shaped narrowings where the diameter is reduced locally from ${num(diamM, 1)} metres to ${num(narrowM, 2)} metres. They are not a taper: between the rings the shaft keeps its full width. The brochure suggests they perhaps supported platforms with ladders`,
+					c.diameter.id,
 				),
 				cite(
 					', and at the bottom the connecting gallery passes tangentially to the shaft rather than crossing straight through it',
-					'c-shaft-p5-diameter',
+					c.diameter.id,
 				),
 				t(
 					" — a detail that distinguishes P5's profile from the more uniform bore of the shallower shafts along the route.",
@@ -184,7 +176,7 @@ export const shaftP5Article: Article = {
 					'c-shaft-p5-accident',
 				),
 				t(
-					"; the concrete is modern site protection, not a Roman repair. P5 and P-5 are distinct shafts in the site record — P5 is the 36-metre shaft described above; P-5 lies far to the west, on the western leg of the route, where the accident occurred — but the two are similar enough in name that the accident is often discussed alongside P5's own history. See ",
+					`; the concrete is modern site protection, not a Roman repair. P5 and P-5 are distinct shafts in the site record — P5 is the ${depthM}-metre shaft described above; P-5 lies far to the west, on the western leg of the route, where the accident occurred — but the two are similar enough in name that the accident is often discussed alongside P5's own history. See `,
 				),
 				link('Shafts of the Raschpëtzer', 'raschpetzer-shafts'),
 				t(' for the rest of the shaft line, including P-5’s own entry.'),

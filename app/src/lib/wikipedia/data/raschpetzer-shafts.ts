@@ -8,6 +8,47 @@
  */
 import { base } from '$app/paths'
 import type { Article, Citation, GalleryItemRef, Inline, TextRun } from './types'
+import { fact, factRange, records } from '$lib/ssot'
+
+// The shaft inventory, from the shared fact repo (src/lib/ssot) at its pinned commit: the
+// table below is generated from shafts.json, in the database's route order (west to east,
+// then the postulated shafts).
+interface ShaftFact {
+	id: string
+	order?: number | null
+	role: string
+	depthM?: number | null
+	floorElevM?: number | null
+	status: string
+}
+const ROLE_LABEL: Record<string, string> = {
+	auxiliary: 'Auxiliary',
+	main: 'Main',
+	'not-excavated': 'Not excavated',
+	mother: 'Mother shaft',
+	postulated: 'Postulated',
+}
+const STATUS_LABEL: Record<string, string> = {
+	documented: 'Documented',
+	inferred: 'Inferred, not located',
+}
+const shaftFacts = records<ShaftFact>('shafts.shafts')
+const byRoute = [
+	...shaftFacts.filter((s) => s.order != null).sort((a, b) => a.order! - b.order!),
+	...shaftFacts.filter((s) => s.order == null),
+]
+const label = (map: Record<string, string>, key: string) => {
+	if (!(key in map)) throw new Error(`raschpetzer-shafts: no label for "${key}"`)
+	return map[key]
+}
+const shaftRows: string[][] = byRoute.map((s) => [
+	s.id,
+	label(ROLE_LABEL, s.role),
+	s.depthM == null ? '—' : String(s.depthM),
+	s.floorElevM == null ? '—' : String(s.floorElevM),
+	label(STATUS_LABEL, s.status),
+])
+const shaftCount = fact<number>('site.site.shaftCountKnown')
 
 // Local copies of raschpetzer.ts's/mock.ts's tiny inline-run authoring helpers — kept
 // separate (not imported from either) so this module has no circular dependency on them.
@@ -278,9 +319,9 @@ export const shafts: Article = {
 			runs: p(
 				t('The '),
 				link('Raschpëtzer', 'raschpetzer-qanat'),
-				t(' gallery is reached by 18 shaft records along its route: '),
+				t(` gallery is reached by ${shaftFacts.length} shaft records along its route: `),
 				cite(
-					'thirteen shafts documented along the main line, ranging 6–36 metres deep,',
+					`${shaftCount} shafts documented along the main line, ranging ${factRange('site.site.shaftDepthRangeM')} metres deep,`,
 					'c-shafts-p4',
 				),
 				t(
@@ -294,26 +335,7 @@ export const shafts: Article = {
 			id: 'table-shafts',
 			type: 'table',
 			headers: ['Shaft', 'Role', 'Depth (m)', 'Floor elevation (m a.s.l.)', 'Status'],
-			rows: [
-				['P-7A', 'Auxiliary', '6', '354.3', 'Documented'],
-				['P-5A', 'Auxiliary', '8', '357.5', 'Documented'],
-				['P-5', 'Main', '—', '—', 'Documented'],
-				['P-4', 'Main', '12', '355.4', 'Documented'],
-				['P-1', 'Main', '—', '—', 'Documented'],
-				['P0', 'Not excavated', '—', '—', 'Documented'],
-				['P1', 'Main', '30', '—', 'Documented'],
-				['P2', 'Main', '—', '—', 'Documented'],
-				['P3', 'Main', '35', '—', 'Documented'],
-				['P4', 'Main', '—', '—', 'Documented'],
-				['P5', 'Main', '36', '—', 'Documented'],
-				['P6', 'Main', '—', '—', 'Documented'],
-				['P7', 'Main', '—', '—', 'Documented'],
-				['P8', 'Main', '—', '—', 'Documented'],
-				['P9', 'Mother shaft', '—', '—', 'Documented'],
-				['P-2', 'Postulated', '—', '—', 'Inferred, not located'],
-				['P-3', 'Postulated', '—', '—', 'Inferred, not located'],
-				['P-6A', 'Postulated', '—', '—', 'Inferred, not located'],
-			],
+			rows: shaftRows,
 		},
 		{ id: 'h-p5', type: 'heading', level: 2, text: 'P5 — the deepest shaft' },
 		{
@@ -322,9 +344,12 @@ export const shafts: Article = {
 			runs: p(
 				b('P5'),
 				t(', at the eastern edge of the Pëtschend plateau, is '),
-				cite('the deepest shaft on the route at 36 metres', 'c-shafts-p9'),
 				cite(
-					' — 1.2 m across, with regularly spaced torus-shaped narrowings where the diameter drops locally to 0.85 m, and the gallery passes tangentially to the shaft rather than crossing it',
+					`the deepest shaft on the route at ${fact('shafts.P5.depthM')} metres`,
+					'c-shafts-p9',
+				),
+				cite(
+					` — ${fact<number[]>('shafts.P5.diameterM')[1].toFixed(1)} m across, with regularly spaced torus-shaped narrowings where the diameter drops locally to ${fact<number[]>('shafts.P5.diameterM')[0].toFixed(2)} m, and the gallery passes tangentially to the shaft rather than crossing it`,
 					'c-shafts-p18',
 				),
 				t('. Cleared to roughly 10 m in 1913, its base was not reached until '),

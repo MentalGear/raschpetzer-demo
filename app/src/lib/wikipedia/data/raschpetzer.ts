@@ -10,6 +10,7 @@
  */
 import { base } from '$app/paths'
 import type { Article, Category, Citation, GalleryItemRef, Inline, TextRun } from './types'
+import { citeSSOT, fact, factRange, num } from '$lib/ssot'
 
 // Local copies of mock.ts's tiny inline-run authoring helpers — kept separate (not
 // imported from ./mock) so this module has no circular dependency on it; mock.ts is the
@@ -43,14 +44,8 @@ const srcsetOf = (entries: [string, string][]): string =>
 // highlight viewer): opens the vendored PDF directly at the cited page, new tab.
 const BROCHURE_PDF = asset('/sources/raschpetzer-brochure-2018-en.pdf')
 const c = {
-	brochureOverview: {
-		id: 'c-raschpetzer-brochure-p4',
-		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 4, site facts)',
-		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
-		year: 2018,
-		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
-		url: `${BROCHURE_PDF}#page=4`,
-	},
+	// From the shared fact repo (src/lib/ssot): the site facts' provenance (brochure p.4).
+	brochureOverview: citeSSOT('site.site.shaftCountKnown', 'site facts'),
 	brochureFlow: {
 		id: 'c-raschpetzer-brochure-p9',
 		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 9, flow direction)',
@@ -122,6 +117,17 @@ const c = {
 } satisfies Record<string, Citation>
 
 export const raschpetzerCitations = c
+
+// Headline facts, from the shared fact repo (src/lib/ssot) at its pinned commit.
+const SITE = 'site.site'
+const lengthM = fact<number>(`${SITE}.channelLengthM`)
+const exploredM = fact<number>(`${SITE}.channelExploredM`)
+const shaftCount = fact<number>(`${SITE}.shaftCountKnown`)
+const shaftDepths = factRange(`${SITE}.shaftDepthRangeM`)
+const service = fact<{ fromAD: number; toAD: number }>(`${SITE}.servicePeriod`)
+const flowM3 = fact<number>(`${SITE}.avgFlowM3PerDay`)
+const dropM = fact<number>(`${SITE}.totalElevationDifferentialM`)
+const centroid = fact<{ latDeg: number; lonDeg: number }>(`${SITE}.centroid`)
 
 /** The two MNHA photos of the oak shovel found near shaft P9 (docs/RASCHPETZER_DATA.md: "a
  *  portal niche with a seepage gutter; oak shovels were found in the mud nearby" — Brochure
@@ -307,8 +313,7 @@ export const raschpetzer: Article = {
 	slug: 'raschpetzer-qanat',
 	locale: 'en',
 	title: 'Raschpëtzer Qanat',
-	summary:
-		'The Raschpëtzer is a Roman-era qanat (underground water-supply gallery) in Helmsange Forest, Walferdange, Luxembourg — a 720 m gravity-fed conduit reached through more than a dozen vertical shafts, built to carry spring water from the Pëtschend plateau down to a Roman settlement in the Alzette valley.',
+	summary: `The Raschpëtzer is a Roman-era qanat (underground water-supply gallery) in Helmsange Forest, Walferdange, Luxembourg — a ${lengthM} m gravity-fed conduit reached through more than a dozen vertical shafts, built to carry spring water from the Pëtschend plateau down to a Roman settlement in the Alzette valley.`,
 	categories: ['archaeology', 'history'],
 	lead: {
 		id: 'fig-lead',
@@ -330,12 +335,18 @@ export const raschpetzer: Article = {
 	infobox: [
 		{ label: 'Type', value: 'Roman qanat (underground water-supply gallery)' },
 		{ label: 'Location', value: 'Helmsange Forest, Walferdange, Luxembourg' },
-		{ label: 'Coordinates', value: '49.668° N, 6.139° E' },
-		{ label: 'Channel length', value: '720 m (310 m explored)' },
-		{ label: 'Known shafts', value: '13 (depths 6–36 m)' },
-		{ label: 'Service period', value: 'c. AD 140 – AD 350' },
-		{ label: 'Average flow', value: '≈ 180 m³ / day' },
-		{ label: 'Rediscovered', value: '1986 (excavations resumed 1967)' },
+		{
+			label: 'Coordinates',
+			value: `${num(centroid.latDeg, 3)}° N, ${num(centroid.lonDeg, 3)}° E`,
+		},
+		{ label: 'Channel length', value: `${lengthM} m (${exploredM} m explored)` },
+		{ label: 'Known shafts', value: `${shaftCount} (depths ${shaftDepths} m)` },
+		{ label: 'Service period', value: `c. AD ${service.fromAD} – AD ${service.toAD}` },
+		{ label: 'Average flow', value: `≈ ${flowM3} m³ / day` },
+		{
+			label: 'Rediscovered',
+			value: `${fact('site.timeline.rediscovery.fromAD')} (excavations resumed 1967)`,
+		},
 	],
 	blocks: [
 		{
@@ -352,8 +363,8 @@ export const raschpetzer: Article = {
 				b('Walferdange'),
 				t(', Luxembourg.'),
 				cite(
-					' It carried spring water roughly 720 metres, dropping about 100 metres in elevation,',
-					'c-raschpetzer-brochure-p4',
+					` It carried spring water roughly ${lengthM} metres, dropping about ${dropM} metres in elevation,`,
+					c.brochureOverview.id,
 				),
 				t(' west toward the Alzette valley to supply a Roman-era settlement.'),
 			),
@@ -364,16 +375,16 @@ export const raschpetzer: Article = {
 			type: 'paragraph',
 			runs: p(
 				cite(
-					'Thirteen shafts are currently known along the route, ranging from 6 to 36 metres deep and 0.8–1.2 metres in diameter; the connecting gallery itself is only 0.5–2.0 metres wide and 0.5–2.3 metres high above the stone-covered water conduit at its floor.',
-					'c-raschpetzer-brochure-p4',
+					`${shaftCount} shafts are currently known along the route, ranging from ${factRange(`${SITE}.shaftDepthRangeM`, { sep: ' to ' })} metres deep and ${factRange(`${SITE}.shaftDiameterRangeM`, { digits: 1 })} metres in diameter; the connecting gallery itself is only ${factRange(`${SITE}.galleryWidthRangeM`, { digits: 1 })} metres wide and ${factRange(`${SITE}.galleryHeightRangeM`, { digits: 1 })} metres high above the stone-covered water conduit at its floor.`,
+					c.brochureOverview.id,
 				),
 				cite(' Water flowed east to west', 'c-raschpetzer-brochure-p9'),
 				t(
 					' — from the springs of the Pëtschend plateau and the Haedchen depression toward the Alzette valley — contrary to the natural dip of the surrounding strata, meaning the gallery had to be surveyed and cut with real precision for',
 				),
 				cite(
-					' an unpowered gravity flow of roughly 180 cubic metres a day.',
-					'c-raschpetzer-brochure-p4',
+					` an unpowered gravity flow of roughly ${flowM3} cubic metres a day.`,
+					c.brochureOverview.id,
 				),
 			),
 		},
@@ -404,8 +415,8 @@ export const raschpetzer: Article = {
 				),
 				t(' — placing construction in the early-to-mid 2nd century.'),
 				cite(
-					' The qanat was in service from about AD 140 to about AD 350.',
-					'c-raschpetzer-brochure-p4',
+					` The qanat was in service from about AD ${service.fromAD} to about AD ${service.toAD}.`,
+					c.brochureOverview.id,
 				),
 			),
 		},
