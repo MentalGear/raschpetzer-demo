@@ -1,9 +1,10 @@
 /**
  * Real content: a standalone deep-dive on shaft P-5 of the Raschpëtzer qanat (Walferdange,
  * Luxembourg) — the shaft where excavators found the channel filled with yellow sand and,
- * a few metres further down, the site of the dig's "geological accident": the channel floor
- * breached and water was lost into limestone fissures below it, forcing that stretch to be
- * rebuilt in concrete. A companion sub-article to `./raschpetzer.ts` and
+ * nearby, the site of the "geological accident": the channel floor breached and the water
+ * lost into limestone fissures below it (when is unclear, possibly in Roman times). The area
+ * is now protected by a modern concrete structure (brochure p. 20–21); the concrete is not a
+ * Roman repair. A companion sub-article to `./raschpetzer.ts` and
  * `./raschpetzer-shafts.ts` — see `raschpetzer.ts`'s header for the source repo
  * (`raschpetzer-model-digital-3d`: `data/shafts.json`, `docs/RASCHPETZER_DATA.md`) and the
  * primary-source brochure it cites (vendored at `static/sources/`). Every specific
@@ -15,7 +16,7 @@
  * between the auxiliary shaft P-5A and shaft P-4, and is where the geological accident
  * happened; P5, without the hyphen, is the unrelated 36-metre-deep shaft at the eastern edge
  * of the Pëtschend plateau, covered in `./raschpetzer-shaft-p5.ts`. `raschpetzer-shafts.ts`'s
- * P5 section already flags the distinction ("West of here, at the neighbouring shaft P-5,
+ * P5 section already flags the distinction ("Far to the west, at shaft P-5 (a different shaft),
  * excavators recorded a 'geological accident'"); see `raschpetzer-shaft-p5.ts` for that
  * shaft's own history and its brief mention of the accident for contrast.
  */
@@ -54,7 +55,7 @@ const c = {
 	},
 	accident: {
 		id: 'c-shaft-pminus5-accident',
-		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 20–21 — the "geological accident" at shaft P-5: channel floor breached, water lost into limestone fissures)',
+		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 12, 20–21, 23 — the "geological accident" at shaft P-5: channel floor breached, water lost into limestone fissures; date unclear)',
 		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
 		year: 2018,
 		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
@@ -62,11 +63,11 @@ const c = {
 	},
 	repair: {
 		id: 'c-shaft-pminus5-repair',
-		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 23 — the breached stretch of channel rebuilt in concrete)',
+		title: 'The Raschpëtzer — A Roman Underground Water Supply System (p. 20–21 — the breach area now protected by a modern concrete structure; P-5 reconstructed in concrete elements)',
 		authors: 'Faber, Sonja; Waringo, Guy; Werner, Henri',
 		year: 2018,
 		publisher: "Syndicat d'initiative et de tourisme de la Commune de Walferdange",
-		url: `${BROCHURE_PDF}#page=23`,
+		url: `${BROCHURE_PDF}#page=20`,
 	},
 	dating: {
 		id: 'c-shaft-pminus5-dating',
@@ -86,7 +87,7 @@ export const shaftPMinus5Article: Article = {
 	locale: 'en',
 	title: 'Shaft P-5',
 	summary:
-		'Shaft P-5 is one of the vertical access shafts of the Raschpëtzer qanat, on the western leg of the route between the auxiliary shaft P-5A and shaft P-4. Excavators found its channel backfilled with yellow sand, and a stretch of gallery near it as the site of the dig\'s "geological accident," where the channel floor was breached and water was lost into limestone fissures below — repaired by rebuilding that section of channel in concrete rather than the original dry-masonry technique.',
+		'Shaft P-5 is one of the vertical access shafts of the Raschpëtzer qanat, on the western leg of the route between the auxiliary shaft P-5A and shaft P-4. Excavators found its channel backfilled with yellow sand, and a stretch of gallery near it as the site of the "geological accident," where the channel floor was breached and water was lost into limestone fissures below. When the breach happened is unclear, possibly already in Roman times; the area is now protected by a modern concrete structure.',
 	categories: ['archaeology'],
 	infobox: [
 		{ label: 'Site', value: 'Raschpëtzer qanat, Helmsange Forest, Walferdange, Luxembourg' },
@@ -94,7 +95,11 @@ export const shaftPMinus5Article: Article = {
 		{ label: 'Position', value: 'Western leg, between P-5A and P-4' },
 		{ label: 'Fill', value: 'Yellow sand' },
 		{ label: 'Channel found at', value: '10 m' },
-		{ label: 'Notable for', value: 'The dig\'s "geological accident" and its concrete repair' },
+		{ label: 'Notable for', value: 'The "geological accident" (breach in the channel floor)' },
+		{
+			label: 'Concrete',
+			value: 'Modern protection of the breach area; shaft rebuilt in concrete elements',
+		},
 		{ label: 'Excavated', value: 'Western continuation campaign, 1992–2000' },
 		{ label: 'Surface today', value: 'Metal lid' },
 	],
@@ -111,7 +116,7 @@ export const shaftPMinus5Article: Article = {
 				),
 				link('shaft inventory', 'raschpetzer-shafts'),
 				t(
-					" for its neighbours). Excavators found its channel backfilled with yellow sand, and it is best known as the site of the dig's ",
+					' for its neighbours). Excavators found its channel backfilled with yellow sand, and it is best known as the site of the ',
 				),
 				b('"geological accident"'),
 				t(
@@ -124,10 +129,10 @@ export const shaftPMinus5Article: Article = {
 			id: 'p-fill',
 			type: 'paragraph',
 			runs: p(
-				t("Like several of the qanat's shafts, P-5 was found "),
+				t('P-5 was found '),
 				cite('backfilled with yellow sand', 'c-shaft-pminus5-fill'),
 				t(
-					' rather than the natural rubble and soil that filled other shafts along the route — sediment that had to be cleared out before excavators could reach the gallery floor. ',
+					' from top to bottom. As the shaft could not be cleared selectively, the excavators dug out the surrounding soil instead. ',
 				),
 				cite(
 					'The channel itself was found at a depth of 10 metres',
@@ -141,7 +146,7 @@ export const shaftPMinus5Article: Article = {
 			id: 'p-accident',
 			type: 'paragraph',
 			runs: p(
-				t("P-5 is the site of what the excavation record calls the dig's "),
+				t('P-5 is the site of what the excavation record calls the '),
 				b('"geological accident"'),
 				t(': at this stretch of the channel, '),
 				cite(
@@ -149,24 +154,29 @@ export const shaftPMinus5Article: Article = {
 					'c-shaft-pminus5-accident',
 				),
 				t(
-					' — a fissured layer in the underlying marl-and-limestone beds that the channel floor should have sealed against, but did not, at this point along the route. The result was a section of gallery that could no longer hold water: instead of flowing on toward the settlement it supplied, water draining through the breach was simply lost into the bedrock below.',
+					'. Here the floor of the gallery and its channel came so close to an underlying limestone bed that the impermeable marl between them was eroded through. The water drains away into the fissures at this point to this day; it is the end point of a flow that ran undisturbed in the channel for nearly 2000 years. ',
 				),
+				cite(
+					'When this happened is unclear, possibly already in Roman times',
+					'c-shaft-pminus5-accident',
+				),
+				t('.'),
 			),
 		},
-		{ id: 'h-repair', type: 'heading', level: 2, text: 'The concrete repair' },
+		{ id: 'h-repair', type: 'heading', level: 2, text: 'Modern concrete protection' },
 		{
 			id: 'p-repair',
 			type: 'paragraph',
 			runs: p(
 				t(
-					'Everywhere else along its route, the qanat channel is lined and floored in dry masonry, without mortar. At P-5, that technique could not be made watertight against the fissured rock beneath the breach, so ',
+					'The Roman channel is built in dry masonry, without mortar. The concrete at P-5 is modern: ',
 				),
 				cite(
-					'the affected stretch of channel was rebuilt in concrete instead',
+					'the breach area is now protected by a concrete structure and has been made accessible to visitors, and P-5 was reconstructed as a circular shaft of concrete elements',
 					'c-shaft-pminus5-repair',
 				),
 				t(
-					", sealing the floor against the fissures and restoring the gallery's gravity flow past the accident site. The concrete repair remains a visibly distinct patch in an otherwise uniformly dry-stone conduit — physical evidence, still in place, of a construction problem the original Roman builders had to solve on-site.",
+					'. It does not stop the water loss. To investigate it, the damaged zone was bypassed with a plastic pipe and dyes were used to trace where the water goes; the test was inconclusive.',
 				),
 			),
 		},
